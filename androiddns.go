@@ -8,10 +8,28 @@ import (
 	"fmt"
 	"io"
 	"net"
+	"runtime"
 	"strings"
 	"syscall"
 	"time"
 )
+
+func AutoReplace() error {
+	if runtime.GOOS == "android" && !CGO_ENABLED {
+		if err := ReplaceDNSResolver(false); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+func MustAutoReplace() {
+	err := AutoReplace()
+	if err != nil {
+		panic(err)
+	}
+}
 
 const ANDROID_DNS_PROXY_SOCKET = "/dev/socket/dnsproxyd"
 

@@ -8,22 +8,23 @@ fix Golang default DNS resolver on Android when CGO_ENABLED is not true
 package main
 
 import (
-    "fmt"
-    "net"
-    "runtime"
+	"fmt"
+	"net"
 
-    androiddns "github.com/lovemilk2333/androiddns.go"
+	androiddns "github.com/lovemilk2333/androiddns.go"
 )
 
 func main() {
-    if runtime.GOOS == "android" && !androiddns.CGO_ENABLED {
-        if err := androiddns.ReplaceDNSResolver(false); err != nil {
-            panic(err)
-        }
-    }
+	androiddns.MustAutoReplace()
+	// EQUALS
+	// if runtime.GOOS == "android" && !androiddns.CGO_ENABLED {
+	//     if err := androiddns.ReplaceDNSResolver(false); err != nil {
+	//         panic(err)
+	//     }
+	// }
 
-    // query DNS as normal
-    ips, err := net.LookupHost("example.com")
+	// query DNS as normal
+	ips, err := net.LookupHost("example.com")
 	if err != nil {
 		panic(err)
 	}
